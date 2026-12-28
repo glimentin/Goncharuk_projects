@@ -1,0 +1,25 @@
+1. from this folder:
+
+bash sweep.sh nangate45 7 6 5 4 3
+cat ../results/nangate45.csv
+
+
+if something went wrong:
+2. clean all
+
+cd ~/micro2022tutorial/OpenROAD-flow-scripts/flow
+make DESIGN_CONFIG="$HOME/Goncharuk_projects/task2_my/nangate/scripts/config.mk" PLATFORM=nangate45 clean_all
+
+rm -rf ~/Goncharuk_projects/task2_my/nangate/results/*
+
+
+3. start sweep.sh
+
+cd ~/Goncharuk_projects/task2_my/nangate/scripts
+bash sweep.sh nangate45 7 6 5 4 3
+
+
+4. in other terminal
+
+cd ~/Goncharuk_projects/task2_my/nangate/scripts
+tail -f ../results/nangate45_660.txt

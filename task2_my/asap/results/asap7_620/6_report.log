@@ -1,0 +1,680 @@
+OpenROAD v2.0-4994-g0d653c681 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO] Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0008] extracting parasitics of low_complexity ...
+[INFO RCX-0435] Reading extraction model file ./platforms/asap7/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation low_complexity (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 20033 rc segments
+[INFO RCX-0439] Coupling Cap extraction low_complexity ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0043] 20407 wires to be extracted
+[INFO RCX-0442] 55% completion -- 11250 wires have been extracted
+[INFO RCX-0442] 100% completion -- 20407 wires have been extracted
+[INFO RCX-0045] Extract 2969 nets, 23002 rsegs, 23002 caps, 25042 ccs
+[INFO RCX-0015] Finished extracting low_complexity.
+[INFO RCX-0016] Writing SPEF ...
+[INFO RCX-0443] 2969 nets finished
+[INFO RCX-0017] Finished writing SPEF ...
+[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
+[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0063] Specified bump pitches of 140.000 and 140.000 are less than core width of 31.050 or core height of 30.780. Changing bump location to the center of the die at (16.551, 16.470).
+[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
+[INFO PSM-0076] Setting metal node density to be standard cell height times 5.
+[INFO PSM-0031] Number of PDN nodes on net VDD = 4704.
+[INFO PSM-0064] Number of voltage sources = 1.
+[INFO PSM-0040] All PDN stripes on net VDD are connected.
+########## IR report #################
+Worstcase voltage: 6.61e-01 V
+Average IR drop  : 2.42e-02 V
+Worstcase IR drop: 1.09e-01 V
+######################################
+[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
+[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0063] Specified bump pitches of 140.000 and 140.000 are less than core width of 31.050 or core height of 30.780. Changing bump location to the center of the die at (16.551, 16.470).
+[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
+[INFO PSM-0076] Setting metal node density to be standard cell height times 5.
+[INFO PSM-0031] Number of PDN nodes on net VSS = 4786.
+[INFO PSM-0064] Number of voltage sources = 1.
+[INFO PSM-0040] All PDN stripes on net VSS are connected.
+########## IR report #################
+Worstcase voltage: 1.00e-01 V
+Average IR drop  : 2.45e-02 V
+Worstcase IR drop: 1.00e-01 V
+######################################
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns -959.04
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns -29.94
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack -29.94
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock core_clock
+Latency      CRPR       Skew
+_4783_/CLK v
+  93.55
+_4923_/CLK v
+  76.60     -0.09      16.86
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: _4783_ (falling edge-triggered flip-flop clocked by core_clock')
+Endpoint: _4783_ (falling edge-triggered flip-flop clocked by core_clock')
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock' (fall edge)
+                          0.00    0.00   clock source latency
+                  0.00    0.00    0.00 ^ clk (in)
+     1    3.29                           clk (net)
+                  1.83    0.58    0.58 ^ clkbuf_0_clk/A (BUFx4_ASAP7_75t_R)
+                  9.45   16.68   17.26 ^ clkbuf_0_clk/Y (BUFx4_ASAP7_75t_R)
+     2    2.66                           clknet_0_clk (net)
+                  9.50    0.31   17.57 ^ clkbuf_1_1__f_clk/A (BUFx4_ASAP7_75t_R)
+                 23.70   25.89   43.46 ^ clkbuf_1_1__f_clk/Y (BUFx4_ASAP7_75t_R)
+     8   11.59                           clknet_1_1__leaf_clk (net)
+                 24.32    2.07   45.53 ^ clkbuf_leaf_8_clk/A (BUFx4_ASAP7_75t_R)
+                 40.96   35.06   80.59 ^ clkbuf_leaf_8_clk/Y (BUFx4_ASAP7_75t_R)
+    30   21.16                           clknet_leaf_8_clk (net)
+                 42.88    4.81   85.40 ^ net418_417/A (INVx1_ASAP7_75t_R)
+                 10.32    8.03   93.42 v net418_417/Y (INVx1_ASAP7_75t_R)
+     1    0.44                           net453 (net)
+                 10.32    0.03   93.45 v _4783_/CLK (DFFLQNx2_ASAP7_75t_R)
+                 23.76   47.75  141.20 ^ _4783_/QN (DFFLQNx2_ASAP7_75t_R)
+     5    3.81                           _0421_ (net)
+                 23.76    0.18  141.38 ^ _2621_/A1 (OAI21x1_ASAP7_75t_R)
+                  6.99    7.55  148.93 v _2621_/Y (OAI21x1_ASAP7_75t_R)
+     1    0.62                           _0995_ (net)
+                  6.99    0.05  148.98 v _2622_/B (NOR2x1_ASAP7_75t_R)
+                  8.76    7.31  156.29 ^ _2622_/Y (NOR2x1_ASAP7_75t_R)
+     1    0.67                           mux4_out[0] (net)
+                  8.76    0.06  156.35 ^ _4783_/D (DFFLQNx2_ASAP7_75t_R)
+                                156.35   data arrival time
+
+                          0.00    0.00   clock core_clock' (fall edge)
+                          0.00    0.00   clock source latency
+                  0.00    0.00    0.00 ^ clk (in)
+     1    3.43                           clk (net)
+                  1.98    0.63    0.63 ^ clkbuf_0_clk/A (BUFx4_ASAP7_75t_R)
+                  9.45   16.73   17.36 ^ clkbuf_0_clk/Y (BUFx4_ASAP7_75t_R)
+     2    2.94                           clknet_0_clk (net)
+                  9.50    0.31   17.67 ^ clkbuf_1_1__f_clk/A (BUFx4_ASAP7_75t_R)
+                 23.70   25.89   43.56 ^ clkbuf_1_1__f_clk/Y (BUFx4_ASAP7_75t_R)
+     8   12.69                           clknet_1_1__leaf_clk (net)
+                 24.32    2.07   45.62 ^ clkbuf_leaf_8_clk/A (BUFx4_ASAP7_75t_R)
+                 40.96   35.06   80.69 ^ clkbuf_leaf_8_clk/Y (BUFx4_ASAP7_75t_R)
+    30   26.26                           clknet_leaf_8_clk (net)
+                 42.88    4.81   85.49 ^ net418_417/A (INVx1_ASAP7_75t_R)
+                 10.32    8.03   93.52 v net418_417/Y (INVx1_ASAP7_75t_R)
+     1    0.56                           net453 (net)
+                 10.32    0.03   93.55 v _4783_/CLK (DFFLQNx2_ASAP7_75t_R)
+                         -0.09   93.45   clock reconvergence pessimism
+                         10.97  104.42   library hold time
+                                104.42   data required time
+-----------------------------------------------------------------------------
+                                104.42   data required time
+                               -156.35   data arrival time
+-----------------------------------------------------------------------------
+                                 51.93   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: x_in[0] (input port clocked by core_clock)
+Endpoint: _4814_ (falling edge-triggered flip-flop clocked by core_clock')
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                        124.00  124.00 v input external delay
+                  0.00    0.00  124.00 v x_in[0] (in)
+     1    2.70                           x_in[0] (net)
+                  0.41    0.13  124.13 v input4/A (BUFx24_ASAP7_75t_R)
+                 24.39   18.68  142.81 v input4/Y (BUFx24_ASAP7_75t_R)
+   141  144.48                           net4 (net)
+                146.47   43.94  186.75 v _2604_/A (OR4x2_ASAP7_75t_R)
+                 19.50   66.84  253.59 v _2604_/Y (OR4x2_ASAP7_75t_R)
+     3    2.62                           _0979_ (net)
+                 19.50    0.16  253.75 v _2615_/D (OR4x2_ASAP7_75t_R)
+                 17.34   42.89  296.64 v _2615_/Y (OR4x2_ASAP7_75t_R)
+     3    3.15                           _0989_ (net)
+                 17.41    0.58  297.23 v _2632_/D (OR5x2_ASAP7_75t_R)
+                 20.68   52.22  349.44 v _2632_/Y (OR5x2_ASAP7_75t_R)
+     3    4.46                           _1002_ (net)
+                 20.69    0.24  349.68 v _2633_/B (NAND2x2_ASAP7_75t_R)
+                 17.08   14.41  364.10 ^ _2633_/Y (NAND2x2_ASAP7_75t_R)
+     3    3.36                           _2598_ (net)
+                 17.09    0.15  364.25 ^ _4713_/B (HAxp5_ASAP7_75t_R)
+                 37.70   23.19  387.44 v _4713_/CON (HAxp5_ASAP7_75t_R)
+     6    3.82                           _0492_ (net)
+                 37.70    0.14  387.58 v _2636_/B (XOR2x1_ASAP7_75t_R)
+                 20.62   30.31  417.89 v _2636_/Y (XOR2x1_ASAP7_75t_R)
+     3    2.59                           _1004_ (net)
+                 20.62    0.21  418.10 v _3478_/C (OR3x1_ASAP7_75t_R)
+                 10.20   26.74  444.84 v _3478_/Y (OR3x1_ASAP7_75t_R)
+     1    1.06                           _1840_ (net)
+                 10.20    0.06  444.90 v _3479_/C (AND3x4_ASAP7_75t_R)
+                180.10   55.31  500.21 v _3479_/Y (AND3x4_ASAP7_75t_R)
+   160  143.29                           _1841_ (net)
+                493.12  150.99  651.20 v _3776_/A1 (AO21x1_ASAP7_75t_R)
+                 14.74   65.97  717.17 v _3776_/Y (AO21x1_ASAP7_75t_R)
+     1    0.76                           _0591_ (net)
+                 14.74    0.06  717.24 v _4814_/D (DFFLQNx2_ASAP7_75t_R)
+                                717.24   data arrival time
+
+                        620.00  620.00   clock core_clock' (fall edge)
+                          0.00  620.00   clock source latency
+                  0.00    0.00  620.00 ^ clk (in)
+     1    3.29                           clk (net)
+                  1.83    0.58  620.58 ^ clkbuf_0_clk/A (BUFx4_ASAP7_75t_R)
+                  9.45   16.68  637.26 ^ clkbuf_0_clk/Y (BUFx4_ASAP7_75t_R)
+     2    2.66                           clknet_0_clk (net)
+                  9.51    0.33  637.60 ^ clkbuf_1_0__f_clk/A (BUFx4_ASAP7_75t_R)
+                 24.70   26.09  663.68 ^ clkbuf_1_0__f_clk/Y (BUFx4_ASAP7_75t_R)
+     9   12.09                           clknet_1_0__leaf_clk (net)
+                 25.39    2.24  665.93 ^ clkbuf_leaf_16_clk/A (BUFx4_ASAP7_75t_R)
+                 11.99   24.93  690.85 ^ clkbuf_leaf_16_clk/Y (BUFx4_ASAP7_75t_R)
+     6    4.04                           clknet_leaf_16_clk (net)
+                 12.04    0.39  691.25 ^ net418_386/A (INVx1_ASAP7_75t_R)
+                  5.68    5.43  696.68 v net418_386/Y (INVx1_ASAP7_75t_R)
+     1    0.46                           net422 (net)
+                  5.68    0.03  696.71 v _4814_/CLK (DFFLQNx2_ASAP7_75t_R)
+                          0.00  696.71   clock reconvergence pessimism
+                         -9.42  687.30   library setup time
+                                687.30   data required time
+-----------------------------------------------------------------------------
+                                687.30   data required time
+                               -717.24   data arrival time
+-----------------------------------------------------------------------------
+                                -29.94   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: x_in[0] (input port clocked by core_clock)
+Endpoint: _4814_ (falling edge-triggered flip-flop clocked by core_clock')
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                        124.00  124.00 v input external delay
+                  0.00    0.00  124.00 v x_in[0] (in)
+     1    2.70                           x_in[0] (net)
+                  0.41    0.13  124.13 v input4/A (BUFx24_ASAP7_75t_R)
+                 24.39   18.68  142.81 v input4/Y (BUFx24_ASAP7_75t_R)
+   141  144.48                           net4 (net)
+                146.47   43.94  186.75 v _2604_/A (OR4x2_ASAP7_75t_R)
+                 19.50   66.84  253.59 v _2604_/Y (OR4x2_ASAP7_75t_R)
+     3    2.62                           _0979_ (net)
+                 19.50    0.16  253.75 v _2615_/D (OR4x2_ASAP7_75t_R)
+                 17.34   42.89  296.64 v _2615_/Y (OR4x2_ASAP7_75t_R)
+     3    3.15                           _0989_ (net)
+                 17.41    0.58  297.23 v _2632_/D (OR5x2_ASAP7_75t_R)
+                 20.68   52.22  349.44 v _2632_/Y (OR5x2_ASAP7_75t_R)
+     3    4.46                           _1002_ (net)
+                 20.69    0.24  349.68 v _2633_/B (NAND2x2_ASAP7_75t_R)
+                 17.08   14.41  364.10 ^ _2633_/Y (NAND2x2_ASAP7_75t_R)
+     3    3.36                           _2598_ (net)
+                 17.09    0.15  364.25 ^ _4713_/B (HAxp5_ASAP7_75t_R)
+                 37.70   23.19  387.44 v _4713_/CON (HAxp5_ASAP7_75t_R)
+     6    3.82                           _0492_ (net)
+                 37.70    0.14  387.58 v _2636_/B (XOR2x1_ASAP7_75t_R)
+                 20.62   30.31  417.89 v _2636_/Y (XOR2x1_ASAP7_75t_R)
+     3    2.59                           _1004_ (net)
+                 20.62    0.21  418.10 v _3478_/C (OR3x1_ASAP7_75t_R)
+                 10.20   26.74  444.84 v _3478_/Y (OR3x1_ASAP7_75t_R)
+     1    1.06                           _1840_ (net)
+                 10.20    0.06  444.90 v _3479_/C (AND3x4_ASAP7_75t_R)
+                180.10   55.31  500.21 v _3479_/Y (AND3x4_ASAP7_75t_R)
+   160  143.29                           _1841_ (net)
+                493.12  150.99  651.20 v _3776_/A1 (AO21x1_ASAP7_75t_R)
+                 14.74   65.97  717.17 v _3776_/Y (AO21x1_ASAP7_75t_R)
+     1    0.76                           _0591_ (net)
+                 14.74    0.06  717.24 v _4814_/D (DFFLQNx2_ASAP7_75t_R)
+                                717.24   data arrival time
+
+                        620.00  620.00   clock core_clock' (fall edge)
+                          0.00  620.00   clock source latency
+                  0.00    0.00  620.00 ^ clk (in)
+     1    3.29                           clk (net)
+                  1.83    0.58  620.58 ^ clkbuf_0_clk/A (BUFx4_ASAP7_75t_R)
+                  9.45   16.68  637.26 ^ clkbuf_0_clk/Y (BUFx4_ASAP7_75t_R)
+     2    2.66                           clknet_0_clk (net)
+                  9.51    0.33  637.60 ^ clkbuf_1_0__f_clk/A (BUFx4_ASAP7_75t_R)
+                 24.70   26.09  663.68 ^ clkbuf_1_0__f_clk/Y (BUFx4_ASAP7_75t_R)
+     9   12.09                           clknet_1_0__leaf_clk (net)
+                 25.39    2.24  665.93 ^ clkbuf_leaf_16_clk/A (BUFx4_ASAP7_75t_R)
+                 11.99   24.93  690.85 ^ clkbuf_leaf_16_clk/Y (BUFx4_ASAP7_75t_R)
+     6    4.04                           clknet_leaf_16_clk (net)
+                 12.04    0.39  691.25 ^ net418_386/A (INVx1_ASAP7_75t_R)
+                  5.68    5.43  696.68 v net418_386/Y (INVx1_ASAP7_75t_R)
+     1    0.46                           net422 (net)
+                  5.68    0.03  696.71 v _4814_/CLK (DFFLQNx2_ASAP7_75t_R)
+                          0.00  696.71   clock reconvergence pessimism
+                         -9.42  687.30   library setup time
+                                687.30   data required time
+-----------------------------------------------------------------------------
+                                687.30   data required time
+                               -717.24   data arrival time
+-----------------------------------------------------------------------------
+                                -29.94   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_4096_/A1                             320.00  551.81 -231.81 (VIOLATED)
+_4089_/A1                             320.00  551.68 -231.68 (VIOLATED)
+_3658_/A1                             320.00  551.40 -231.40 (VIOLATED)
+_3944_/A1                             320.00  551.04 -231.04 (VIOLATED)
+_3624_/A1                             320.00  550.97 -230.97 (VIOLATED)
+_3752_/A1                             320.00  550.91 -230.91 (VIOLATED)
+_3482_/A2                             320.00  550.82 -230.82 (VIOLATED)
+_3668_/A1                             320.00  550.67 -230.67 (VIOLATED)
+_3685_/A1                             320.00  550.15 -230.15 (VIOLATED)
+_3892_/A1                             320.00  548.18 -228.18 (VIOLATED)
+_3930_/A1                             320.00  547.50 -227.50 (VIOLATED)
+_3968_/A1                             320.00  547.29 -227.29 (VIOLATED)
+_4156_/A1                             320.00  545.04 -225.04 (VIOLATED)
+_4132_/A1                             320.00  545.01 -225.01 (VIOLATED)
+_4141_/A1                             320.00  544.72 -224.72 (VIOLATED)
+_4149_/A1                             320.00  544.60 -224.60 (VIOLATED)
+_3993_/A1                             320.00  544.16 -224.16 (VIOLATED)
+_3985_/A1                             320.00  543.30 -223.30 (VIOLATED)
+_3738_/A1                             320.00  541.82 -221.82 (VIOLATED)
+_4447_/A1                             320.00  540.34 -220.34 (VIOLATED)
+_4440_/A1                             320.00  540.28 -220.28 (VIOLATED)
+_4366_/A1                             320.00  540.16 -220.16 (VIOLATED)
+_4426_/A1                             320.00  539.94 -219.94 (VIOLATED)
+_4433_/A1                             320.00  539.80 -219.80 (VIOLATED)
+_3804_/A1                             320.00  538.79 -218.79 (VIOLATED)
+_3818_/A1                             320.00  538.30 -218.30 (VIOLATED)
+_3783_/A1                             320.00  535.43 -215.43 (VIOLATED)
+_3825_/A1                             320.00  535.22 -215.22 (VIOLATED)
+_4271_/A1                             320.00  535.01 -215.01 (VIOLATED)
+_4412_/A1                             320.00  534.82 -214.82 (VIOLATED)
+_4344_/A1                             320.00  534.77 -214.77 (VIOLATED)
+_4419_/A1                             320.00  534.75 -214.75 (VIOLATED)
+_3513_/A1                             320.00  534.71 -214.71 (VIOLATED)
+_3694_/A1                             320.00  534.61 -214.61 (VIOLATED)
+_4709_/A1                             320.00  534.32 -214.32 (VIOLATED)
+_4198_/A1                             320.00  533.75 -213.75 (VIOLATED)
+_3811_/A1                             320.00  533.54 -213.54 (VIOLATED)
+_3761_/A1                             320.00  533.37 -213.37 (VIOLATED)
+_3915_/A1                             320.00  533.31 -213.31 (VIOLATED)
+_4493_/A1                             320.00  533.24 -213.24 (VIOLATED)
+_3907_/A1                             320.00  533.20 -213.20 (VIOLATED)
+_4567_/A1                             320.00  533.19 -213.19 (VIOLATED)
+_4061_/A1                             320.00  532.41 -212.41 (VIOLATED)
+_4068_/A1                             320.00  531.22 -211.22 (VIOLATED)
+_4044_/A1                             320.00  531.03 -211.03 (VIOLATED)
+_3776_/A1                             320.00  530.26 -210.26 (VIOLATED)
+_4022_/A1                             320.00  528.31 -208.31 (VIOLATED)
+_4118_/A1                             320.00  528.25 -208.25 (VIOLATED)
+_4015_/A1                             320.00  528.20 -208.20 (VIOLATED)
+_4075_/A1                             320.00  527.99 -207.99 (VIOLATED)
+_4082_/A1                             320.00  527.33 -207.33 (VIOLATED)
+_4053_/A1                             320.00  527.17 -207.17 (VIOLATED)
+_4653_/A1                             320.00  526.72 -206.72 (VIOLATED)
+_3729_/A1                             320.00  526.51 -206.51 (VIOLATED)
+_3975_/A1                             320.00  526.47 -206.47 (VIOLATED)
+_3899_/A1                             320.00  525.83 -205.83 (VIOLATED)
+_3633_/A1                             320.00  525.71 -205.71 (VIOLATED)
+_4125_/A1                             320.00  525.55 -205.55 (VIOLATED)
+_3535_/A1                             320.00  525.07 -205.07 (VIOLATED)
+_4639_/A1                             320.00  522.88 -202.88 (VIOLATED)
+_4625_/A1                             320.00  519.89 -199.89 (VIOLATED)
+_4611_/A1                             320.00  519.48 -199.48 (VIOLATED)
+_4618_/A1                             320.00  518.04 -198.04 (VIOLATED)
+_4604_/A1                             320.00  516.24 -196.24 (VIOLATED)
+_4104_/A1                             320.00  507.51 -187.51 (VIOLATED)
+_4111_/A1                             320.00  507.48 -187.48 (VIOLATED)
+_3545_/A1                             320.00  507.40 -187.40 (VIOLATED)
+_4702_/A1                             320.00  507.38 -187.38 (VIOLATED)
+_3565_/A1                             320.00  507.28 -187.28 (VIOLATED)
+_4688_/A1                             320.00  507.14 -187.14 (VIOLATED)
+_4695_/A1                             320.00  507.11 -187.11 (VIOLATED)
+_4632_/A1                             320.00  506.88 -186.88 (VIOLATED)
+_4646_/A1                             320.00  505.68 -185.68 (VIOLATED)
+_4674_/A1                             320.00  495.18 -175.18 (VIOLATED)
+_4660_/A1                             320.00  487.78 -167.78 (VIOLATED)
+_4681_/A1                             320.00  479.95 -159.95 (VIOLATED)
+_4667_/A1                             320.00  479.48 -159.48 (VIOLATED)
+_4398_/A1                             320.00  472.06 -152.06 (VIOLATED)
+_4405_/A1                             320.00  463.77 -143.77 (VIOLATED)
+_4597_/A1                             320.00  458.42 -138.42 (VIOLATED)
+_4589_/A1                             320.00  458.38 -138.38 (VIOLATED)
+_4575_/A1                             320.00  458.16 -138.16 (VIOLATED)
+_4582_/A1                             320.00  457.85 -137.85 (VIOLATED)
+_4515_/A1                             320.00  457.62 -137.62 (VIOLATED)
+_4522_/A1                             320.00  457.40 -137.40 (VIOLATED)
+_4536_/A1                             320.00  456.93 -136.93 (VIOLATED)
+_4529_/A1                             320.00  456.08 -136.08 (VIOLATED)
+_4500_/A1                             320.00  454.90 -134.90 (VIOLATED)
+_4559_/A1                             320.00  454.40 -134.40 (VIOLATED)
+_4543_/A1                             320.00  452.69 -132.69 (VIOLATED)
+_3601_/A1                             320.00  451.89 -131.89 (VIOLATED)
+_4550_/A1                             320.00  451.22 -131.22 (VIOLATED)
+_4373_/A1                             320.00  450.48 -130.48 (VIOLATED)
+_4382_/A1                             320.00  447.78 -127.78 (VIOLATED)
+_4391_/A1                             320.00  434.60 -114.60 (VIOLATED)
+_4486_/A1                             320.00  421.48 -101.48 (VIOLATED)
+_3608_/A1                             320.00  421.28 -101.28 (VIOLATED)
+_4508_/A1                             320.00  421.12 -101.12 (VIOLATED)
+_4471_/A1                             320.00  407.75  -87.75 (VIOLATED)
+_4478_/A1                             320.00  407.66  -87.66 (VIOLATED)
+_4454_/A1                             320.00  396.33  -76.33 (VIOLATED)
+_3132_/B                              320.00  390.81  -70.81 (VIOLATED)
+_3306_/B                              320.00  390.70  -70.70 (VIOLATED)
+_3309_/A2                             320.00  390.66  -70.66 (VIOLATED)
+_3308_/B                              320.00  390.61  -70.61 (VIOLATED)
+_3381_/A2                             320.00  390.18  -70.18 (VIOLATED)
+_3380_/B                              320.00  389.99  -69.99 (VIOLATED)
+_2932_/B                              320.00  389.94  -69.94 (VIOLATED)
+_2935_/A2                             320.00  389.19  -69.19 (VIOLATED)
+_2934_/B                              320.00  388.33  -68.33 (VIOLATED)
+_2940_/B                              320.00  387.51  -67.51 (VIOLATED)
+_3276_/B                              320.00  387.11  -67.11 (VIOLATED)
+_2941_/A2                             320.00  387.08  -67.08 (VIOLATED)
+_3109_/B                              320.00  386.99  -66.99 (VIOLATED)
+_3274_/B                              320.00  386.81  -66.81 (VIOLATED)
+_3111_/B                              320.00  386.56  -66.56 (VIOLATED)
+_3387_/A2                             320.00  386.42  -66.42 (VIOLATED)
+_3263_/B                              320.00  386.20  -66.20 (VIOLATED)
+_2937_/B                              320.00  385.70  -65.70 (VIOLATED)
+_3106_/A2                             320.00  385.52  -65.52 (VIOLATED)
+_2754_/A2                             320.00  385.44  -65.44 (VIOLATED)
+_3386_/B                              320.00  385.23  -65.23 (VIOLATED)
+_2760_/B                              320.00  384.76  -64.76 (VIOLATED)
+_4463_/A1                             320.00  384.73  -64.73 (VIOLATED)
+_3258_/B                              320.00  384.60  -64.60 (VIOLATED)
+_3100_/B                              320.00  383.31  -63.31 (VIOLATED)
+_3125_/B                              320.00  383.26  -63.26 (VIOLATED)
+_2734_/B                              320.00  383.08  -63.08 (VIOLATED)
+_3260_/B                              320.00  381.10  -61.10 (VIOLATED)
+_3321_/B                              320.00  381.03  -61.03 (VIOLATED)
+_2739_/B                              320.00  380.55  -60.55 (VIOLATED)
+_3098_/B                              320.00  380.49  -60.49 (VIOLATED)
+_3271_/B                              320.00  380.29  -60.29 (VIOLATED)
+_3323_/B                              320.00  380.11  -60.11 (VIOLATED)
+_3265_/B                              320.00  380.04  -60.04 (VIOLATED)
+_3413_/A2                             320.00  379.73  -59.73 (VIOLATED)
+_4024_/A1                             320.00  379.71  -59.71 (VIOLATED)
+_4031_/A1                             320.00  379.69  -59.69 (VIOLATED)
+_4017_/A1                             320.00  379.63  -59.63 (VIOLATED)
+_3119_/B                              320.00  379.61  -59.61 (VIOLATED)
+_2915_/B                              320.00  379.50  -59.50 (VIOLATED)
+_4273_/A1                             320.00  379.44  -59.44 (VIOLATED)
+_3324_/A2                             320.00  379.32  -59.32 (VIOLATED)
+_3745_/A1                             320.00  379.17  -59.17 (VIOLATED)
+_3696_/A1                             320.00  379.10  -59.10 (VIOLATED)
+_3094_/B                              320.00  379.02  -59.02 (VIOLATED)
+_4039_/A1                             320.00  378.92  -58.92 (VIOLATED)
+_3785_/A1                             320.00  378.87  -58.87 (VIOLATED)
+_2916_/A2                             320.00  378.86  -58.86 (VIOLATED)
+_3269_/B                              320.00  378.67  -58.67 (VIOLATED)
+_3090_/B                              320.00  378.66  -58.66 (VIOLATED)
+_3827_/A1                             320.00  378.55  -58.55 (VIOLATED)
+_2908_/A2                             320.00  378.18  -58.18 (VIOLATED)
+_2907_/B                              320.00  378.12  -58.12 (VIOLATED)
+_2947_/B                              320.00  377.92  -57.92 (VIOLATED)
+_4346_/A1                             320.00  377.87  -57.87 (VIOLATED)
+_3136_/B                              320.00  377.87  -57.87 (VIOLATED)
+_2949_/A1                             320.00  377.64  -57.64 (VIOLATED)
+_4421_/A1                             320.00  377.36  -57.36 (VIOLATED)
+_3392_/A2                             320.00  377.27  -57.27 (VIOLATED)
+_3391_/B                              320.00  377.01  -57.01 (VIOLATED)
+_3403_/B                              320.00  376.91  -56.91 (VIOLATED)
+_3329_/B                              320.00  376.80  -56.80 (VIOLATED)
+_3376_/A2                             320.00  376.75  -56.75 (VIOLATED)
+_3375_/B                              320.00  376.70  -56.70 (VIOLATED)
+_2911_/B                              320.00  376.60  -56.60 (VIOLATED)
+_2954_/A2                             320.00  376.58  -56.58 (VIOLATED)
+_3319_/A2                             320.00  376.52  -56.52 (VIOLATED)
+_2953_/B                              320.00  376.43  -56.43 (VIOLATED)
+_3373_/B                              320.00  376.41  -56.41 (VIOLATED)
+_3401_/B                              320.00  376.39  -56.39 (VIOLATED)
+_4711_/A1                             320.00  376.31  -56.31 (VIOLATED)
+_2951_/B                              320.00  376.12  -56.12 (VIOLATED)
+_4200_/A1                             320.00  375.55  -55.55 (VIOLATED)
+_3116_/B                              320.00  374.13  -54.13 (VIOLATED)
+_3318_/B                              320.00  373.78  -53.78 (VIOLATED)
+_3398_/B                              320.00  373.05  -53.05 (VIOLATED)
+_4569_/A1                             320.00  372.99  -52.99 (VIOLATED)
+_3731_/A1                             320.00  372.64  -52.64 (VIOLATED)
+_4120_/A1                             320.00  372.48  -52.48 (VIOLATED)
+_3408_/B                              320.00  371.76  -51.76 (VIOLATED)
+_3406_/B                              320.00  371.68  -51.68 (VIOLATED)
+_2928_/A2                             320.00  371.65  -51.65 (VIOLATED)
+_3316_/B                              320.00  371.53  -51.53 (VIOLATED)
+_2923_/A2                             320.00  371.50  -51.50 (VIOLATED)
+_2927_/B                              320.00  371.47  -51.47 (VIOLATED)
+_3129_/B                              320.00  370.99  -50.99 (VIOLATED)
+_3138_/B                              320.00  370.83  -50.83 (VIOLATED)
+_3778_/A1                             320.00  370.80  -50.80 (VIOLATED)
+_3311_/B                              320.00  370.75  -50.75 (VIOLATED)
+_3313_/B                              320.00  370.19  -50.19 (VIOLATED)
+_2922_/B                              320.00  369.60  -49.60 (VIOLATED)
+_3122_/B                              320.00  369.42  -49.42 (VIOLATED)
+_2845_/B                              320.00  369.24  -49.24 (VIOLATED)
+_2852_/B                              320.00  369.23  -49.23 (VIOLATED)
+_2853_/A2                             320.00  369.23  -49.23 (VIOLATED)
+_3334_/A2                             320.00  369.14  -49.14 (VIOLATED)
+_3228_/B                              320.00  369.13  -49.13 (VIOLATED)
+_4070_/A1                             320.00  369.10  -49.10 (VIOLATED)
+_4063_/A1                             320.00  369.06  -49.06 (VIOLATED)
+_3229_/A2                             320.00  369.03  -49.03 (VIOLATED)
+_2846_/A2                             320.00  368.94  -48.94 (VIOLATED)
+_3333_/B                              320.00  368.05  -48.05 (VIOLATED)
+_3226_/B                              320.00  367.90  -47.90 (VIOLATED)
+_4046_/A1                             320.00  367.73  -47.73 (VIOLATED)
+_4106_/A1                             320.00  366.00  -46.00 (VIOLATED)
+_3418_/B                              320.00  365.15  -45.15 (VIOLATED)
+_3031_/B                              320.00  365.15  -45.15 (VIOLATED)
+_3420_/B                              320.00  364.90  -44.90 (VIOLATED)
+_2841_/B                              320.00  364.74  -44.74 (VIOLATED)
+_3573_/A1                             320.00  364.45  -44.45 (VIOLATED)
+_4113_/A1                             320.00  363.95  -43.95 (VIOLATED)
+_2863_/B                              320.00  363.17  -43.17 (VIOLATED)
+_2866_/A2                             320.00  362.46  -42.46 (VIOLATED)
+_2865_/B                              320.00  362.42  -42.42 (VIOLATED)
+_3396_/B                              320.00  362.04  -42.04 (VIOLATED)
+_3568_/A1                             320.00  361.80  -41.80 (VIOLATED)
+_3028_/B                              320.00  359.30  -39.30 (VIOLATED)
+_4634_/A1                             320.00  359.21  -39.21 (VIOLATED)
+_3217_/B                              320.00  358.39  -38.39 (VIOLATED)
+_4697_/A1                             320.00  358.31  -38.31 (VIOLATED)
+_4690_/A1                             320.00  358.26  -38.26 (VIOLATED)
+_4495_/A1                             320.00  356.51  -36.51 (VIOLATED)
+_3537_/A1                             320.00  356.47  -36.47 (VIOLATED)
+_4641_/A1                             320.00  356.40  -36.40 (VIOLATED)
+_4606_/A1                             320.00  356.30  -36.30 (VIOLATED)
+_4613_/A1                             320.00  356.28  -36.28 (VIOLATED)
+_3977_/A1                             320.00  356.01  -36.01 (VIOLATED)
+_3901_/A1                             320.00  355.95  -35.95 (VIOLATED)
+_3849_/A1                             320.00  355.53  -35.53 (VIOLATED)
+_3856_/A1                             320.00  355.45  -35.45 (VIOLATED)
+_3425_/B                              320.00  355.21  -35.21 (VIOLATED)
+_3884_/A1                             320.00  355.15  -35.15 (VIOLATED)
+_4627_/A1                             320.00  355.07  -35.07 (VIOLATED)
+_4648_/A1                             320.00  355.02  -35.02 (VIOLATED)
+_3877_/A1                             320.00  355.01  -35.01 (VIOLATED)
+_4620_/A1                             320.00  354.96  -34.96 (VIOLATED)
+_3026_/B                              320.00  354.74  -34.74 (VIOLATED)
+_3423_/B                              320.00  354.73  -34.73 (VIOLATED)
+_3797_/A1                             320.00  354.39  -34.39 (VIOLATED)
+_4655_/A1                             320.00  354.14  -34.14 (VIOLATED)
+_3218_/A2                             320.00  352.90  -32.90 (VIOLATED)
+_3434_/B                              320.00  351.81  -31.81 (VIOLATED)
+_3215_/B                              320.00  351.65  -31.65 (VIOLATED)
+_4676_/A1                             320.00  350.80  -30.80 (VIOLATED)
+_3790_/A1                             320.00  347.90  -27.90 (VIOLATED)
+_4683_/A1                             320.00  347.30  -27.30 (VIOLATED)
+_4662_/A1                             320.00  345.31  -25.31 (VIOLATED)
+_2727_/B                              320.00  343.91  -23.91 (VIOLATED)
+_2714_/B                              320.00  343.75  -23.75 (VIOLATED)
+_2652_/C                              320.00  342.97  -22.97 (VIOLATED)
+_4704_/A1                             320.00  342.78  -22.78 (VIOLATED)
+_3042_/A2                             320.00  341.72  -21.72 (VIOLATED)
+_3004_/A1                             320.00  341.70  -21.70 (VIOLATED)
+_3044_/A2                             320.00  341.55  -21.55 (VIOLATED)
+_3547_/A1                             320.00  339.93  -19.93 (VIOLATED)
+_4538_/A1                             320.00  337.66  -17.66 (VIOLATED)
+_4524_/A1                             320.00  337.66  -17.66 (VIOLATED)
+_4517_/A1                             320.00  337.57  -17.57 (VIOLATED)
+_2898_/B                              320.00  337.56  -17.56 (VIOLATED)
+_3430_/A2                             320.00  336.03  -16.03 (VIOLATED)
+_2670_/B                              320.00  335.45  -15.45 (VIOLATED)
+_4531_/A1                             320.00  334.97  -14.97 (VIOLATED)
+_2647_/B                              320.00  334.59  -14.59 (VIOLATED)
+_3153_/B                              320.00  332.50  -12.50 (VIOLATED)
+_4545_/A1                             320.00  330.22  -10.22 (VIOLATED)
+_3870_/A1                             320.00  328.78   -8.78 (VIOLATED)
+_2766_/C                              320.00  327.77   -7.77 (VIOLATED)
+_2958_/B                              320.00  327.77   -7.77 (VIOLATED)
+_2797_/B                              320.00  327.74   -7.74 (VIOLATED)
+_2642_/B                              320.00  327.73   -7.73 (VIOLATED)
+_2794_/C                              320.00  327.71   -7.71 (VIOLATED)
+_3143_/B                              320.00  326.37   -6.37 (VIOLATED)
+_4552_/A1                             320.00  325.08   -5.08 (VIOLATED)
+_3003_/A                              320.00  324.43   -4.43 (VIOLATED)
+_3529_/C                              320.00  322.60   -2.60 (VIOLATED)
+_3863_/A1                             320.00  321.51   -1.51 (VIOLATED)
+
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+-231.80844116210938
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+320.0
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+-0.7244
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+18.483436584472656
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+23.040000915527344
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.8022
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 277
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 1
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+717.2368
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+-29.9413
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+-4.174535
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.22e-03   5.06e-05   8.91e-08   1.27e-03  48.1%
+Combinational          4.65e-04   9.03e-04   2.80e-07   1.37e-03  51.9%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.68e-03   9.53e-04   3.69e-07   2.64e-03 100.0%
+                          63.8%      36.2%       0.0%
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 382 u^2 40% utilization.
+
+Icon theme "elementary" not found.
+Elapsed time: 0:10.86[h:]min:sec. CPU time: user 10.52 sys 0.33 (99%). Peak memory: 454600KB.
